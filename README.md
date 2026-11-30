@@ -76,7 +76,8 @@ Do not upload the generated `site` directory: the workflow builds it from source
    The **"Tải nhiều ảnh" (Upload Multiple Photos)** button lets you select several photos at once: photos fill
    empty frames first, then new frames are added as needed.
    - **Add a photo frame**: click the **"Thêm khung ảnh" (Add photo frame)** + tile at the end of the list (up to 60 frames).
-   - **Edit a caption**: click the text below a photo, edit it, then press Enter.
+   - **Edit a caption**: click the text or the "Viết chú thích…" placeholder below a photo, edit it,
+     then press Enter. Captions are optional; empty captions are hidden when viewing the page.
    - **Delete a frame**: click **"Xoá khung" (Delete frame)** twice to confirm (the photo in the frame is also deleted).
 3. Click **"Đổi ảnh nền" (Change background)** to select a background image for the entire page.
 4. Click **"Xem như Thủy Tiên" (Preview as Thuy Tien)** to see the clean version (edit buttons and empty frames are hidden).
@@ -112,8 +113,9 @@ Open `config.json` and edit:
 - `loi_mo_dau`, `thu`, `loi_ket`: the contents of the letter
 - `loi_chuc`: the greeting cards
 - `ten_goi`: the affectionate name used in the letter
-- `khung_anh`: the initial photo frames. After you add/edit frames on the website, the list is
-  saved to `data/khung.json`; delete that file to restore the list from `config.json`.
+- `khung_anh`: the initial photo frame captions (use `""` for no caption). After you add/edit frames
+  on the website, the list is saved to `data/khung.json`; delete that file to restore the list from
+  `config.json`.
 
 Save the file and reload the page to see your changes.
 

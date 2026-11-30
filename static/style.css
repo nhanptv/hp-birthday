@@ -175,6 +175,7 @@ h1 .line1{background:linear-gradient(90deg,var(--pinkd),#ff9f43,var(--mint),var(
 .slot figcaption[contenteditable=true]:hover{outline-color:light-dark(#e79ab3,#a8687f)}
 .slot figcaption[contenteditable=true]:focus{outline:2px solid var(--mint);background:light-dark(#fff8fb,#2c1822)}
 .slot figcaption:empty::before{content:"Viết chú thích…";color:var(--soft)}
+.viewing .slot figcaption:empty{display:none}
 .slot .acts{flex-wrap:wrap}
 .slot.new{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 .confirm{display:inline-flex;gap:6px;align-items:center;font-size:14px}

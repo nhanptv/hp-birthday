@@ -78,8 +78,9 @@ def clean_caption(text) -> str:
 
 def render_slot(slot_id, caption: str) -> str:
     e = html.escape
+    label = f"Tải ảnh: {caption}" if caption else "Tải ảnh"
     return f'''<figure class="slot empty" data-slot="{slot_id}">
-  <div class="drop" tabindex="0" role="button" aria-label="Tải ảnh: {e(caption)}">
+  <div class="drop" tabindex="0" role="button" aria-label="{e(label)}">
     <span class="ph">{CAMERA_ICON}Bấm hoặc kéo ảnh vào đây</span>
   </div>
   <figcaption>{e(caption)}</figcaption>
@@ -189,7 +190,7 @@ def make_handler(overrides: dict):
 
             # ----- Khung ảnh: thêm / đổi chú thích / xoá -----
             if url.path == "/api/frame/add":
-                caption = clean_caption(self._body_json().get("chu_thich")) or "Kỷ niệm mới"
+                caption = clean_caption(self._body_json().get("chu_thich"))
                 with LOCK:
                     frames = load_frames(load_config({}))
                     if len(frames) >= MAX_FRAMES:

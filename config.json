@@ -1,14 +1,14 @@
 {
   "ten_ban": "Nguyễn Ngọc Thủy Tiên",
   "ten_goi": "Thủy Tiên",
-  "nguoi_gui": "Bạn thân của cậu",
+  "nguoi_gui": "Your best friend",
   "so_nen": 5,
-  "loi_mo_dau": "Hôm nay là ngày của Thủy Tiên, nên tớ muốn nói thật to: cảm ơn cậu vì đã có mặt trên đời này, và vì đã chọn làm bạn thân của tớ.",
+  "loi_mo_dau": "Today is Thủy Tiên's day, so I want to say it out loud: thank you for being in this world, and for choosing to be my best friend.",
   "thu": [
-    "Cảm ơn cậu vì những lần nghe tớ than thở đến tận khuya, những lần cười đến đau bụng vì mấy chuyện chẳng đâu vào đâu, và cả những lúc cậu chẳng cần nói gì mà tớ vẫn thấy yên lòng.",
-    "Tuổi mới, tớ mong cậu luôn khoẻ mạnh, luôn được yêu thương, làm được những điều cậu ấp ủ và luôn giữ nụ cười thật tươi như bây giờ."
+    "Thank you for all the late nights you listened to me vent, for the times we laughed until our stomachs hurt over the silliest things, and for the moments when you didn't need to say a word and I still felt at peace.",
+    "As you begin a new year, I hope you stay healthy, always feel loved, achieve everything you've been dreaming of, and keep that bright smile of yours forever."
   ],
-  "loi_ket": "Sinh nhật thật vui nhé, Tiên ơi. Thương cậu nhiều lắm!",
+  "loi_ket": "Have the happiest birthday, Tiên! I love you so much!",
   "loi_chuc": [
     {
       "tieu_de": "Luôn khoẻ mạnh",
@@ -27,15 +27,5 @@
       "noi_dung": "Vui buồn gì cũng có người nghe, người cười cùng và người ôm cậu thật chặt."
     }
   ],
-  "khung_anh": [
-    "Lần đầu gặp nhau",
-    "Chuyến đi đáng nhớ",
-    "Những bữa ăn no căng",
-    "Tấm ảnh dìm hàng nhất",
-    "Sinh nhật năm ngoái",
-    "Đi chơi cùng nhau",
-    "Selfie cùng nhau",
-    "Khoảnh khắc đáng yêu",
-    "Mãi bên nhau"
-  ]
+  "khung_anh": ["", "", "", "", "", "", "", "", ""]
 }

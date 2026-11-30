@@ -231,7 +231,7 @@ function updateLetterPhotos() {
     const button = document.createElement('button');
     button.type = 'button';
     button.disabled = letter.classList.contains('locked');
-    button.setAttribute('aria-label', `Xem ảnh ${i + 1} trong thư`);
+    button.setAttribute('aria-label', `View photo ${i + 1}`);
     const copy = document.createElement('img');
     copy.src = img.src; copy.alt = img.alt;
     button.appendChild(copy);
@@ -306,16 +306,17 @@ async function api(path, body) {
   if (!res.ok) throw new Error(data.loi || 'Có lỗi xảy ra');
   return data;
 }
+const dropLabel = text => text ? 'Tải ảnh: ' + text : 'Tải ảnh';
 async function addFrame(caption) {
   showErr('');
   let frame;
-  try { frame = offline ? { id: localId++, chu_thich: caption || 'Kỷ niệm mới' } : await api('/api/frame/add', { chu_thich: caption }); }
-  catch (e) { if (e instanceof TypeError) { offline = true; frame = { id: localId++, chu_thich: caption || 'Kỷ niệm mới' }; } else { showErr(e.message); return null; } }
+  try { frame = offline ? { id: localId++, chu_thich: caption || '' } : await api('/api/frame/add', { chu_thich: caption }); }
+  catch (e) { if (e instanceof TypeError) { offline = true; frame = { id: localId++, chu_thich: caption || '' }; } else { showErr(e.message); return null; } }
   const html = tpl.innerHTML.replaceAll('__ID__', String(frame.id));
   const holder = document.createElement('div'); holder.innerHTML = html.trim();
   const fig = holder.firstElementChild;
   fig.querySelector('figcaption').textContent = frame.chu_thich;
-  fig.querySelector('.drop').setAttribute('aria-label', 'Tải ảnh: ' + frame.chu_thich);
+  fig.querySelector('.drop').setAttribute('aria-label', dropLabel(frame.chu_thich));
   fig.classList.add('new');
   fig.style.setProperty('--i', 0);
   gallery.insertBefore(fig, addBtn);
@@ -329,7 +330,7 @@ addBtn.addEventListener('click', async () => {
 
 async function saveCaption(fig, text) {
   const slot = fig.dataset.slot;
-  fig.querySelector('.drop').setAttribute('aria-label', 'Tải ảnh: ' + text);
+  fig.querySelector('.drop').setAttribute('aria-label', dropLabel(text));
   const img = fig.querySelector('img'); if (img) img.alt = text;
   updateLetterPhotos();
   if (offline) return;
