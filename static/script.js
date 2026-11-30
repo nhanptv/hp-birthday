@@ -14,11 +14,18 @@ $('today').textContent = 'Ngày ' + day + ' tháng ' + month + ' năm ' + d.getF
 const nameEl = $('bigName');
 const nameText = nameEl.textContent;
 nameEl.textContent = '';
-[...nameText].forEach((ch, i) => {
-  const s = document.createElement('span');
-  s.className = 'ch'; s.style.setProperty('--i', i);
-  s.textContent = ch === ' ' ? ' ' : ch;
-  nameEl.appendChild(s);
+let charIndex = 0;
+nameText.split(' ').forEach((word, w) => {
+  if (w) nameEl.append(' ');
+  const wordEl = document.createElement('span');
+  wordEl.className = 'word';
+  [...word].forEach(ch => {
+    const s = document.createElement('span');
+    s.className = 'ch'; s.style.setProperty('--i', charIndex++);
+    s.textContent = ch;
+    wordEl.appendChild(s);
+  });
+  nameEl.appendChild(wordEl);
 });
 nameEl.setAttribute('aria-label', nameText);
 
