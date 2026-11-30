@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinh nhật vui vẻ, $ten_goi!</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<div class="toolbar edit-only">
+  <b>Chế độ chỉnh sửa</b>
+  <button type="button" class="ghost" id="multiBtn">Tải nhiều ảnh</button>
+  <button type="button" class="ghost" id="bgBtn">Đổi ảnh nền</button>
+  <button type="button" class="ghost" id="bgRemove" hidden>Bỏ ảnh nền</button>
+  <button type="button" class="ghost" id="phoneBtn" hidden>Mở trên điện thoại / iPad</button>
+  <a class="btn" href="?xem=1" id="viewLink">Xem như $ten_goi</a>
+  <input type="file" id="picker" accept="image/*" hidden>
+  <input type="file" id="multiPicker" accept="image/*" multiple hidden>
+</div>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1><span class="line1">Chúc mừng sinh nhật</span> <span class="name" id="bigName">$ten_ban!</span></h1>
+    <p class="date" id="today"></p>
+
+    <div class="stage" id="stage" data-candles="$so_nen">
+      <svg viewBox="0 0 520 426" role="img" aria-label="Bánh sinh nhật với nến đang cháy">
+        <defs>
+          <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset="1" stop-color="#ff9f43"/></linearGradient>
+        </defs>
+        <ellipse cx="260" cy="400" rx="220" ry="20" fill="#000" opacity=".12"/>
+        <g class="cake" id="cake" tabindex="0" role="button" aria-label="Thổi nến">
+          <g stroke="#4a2433" stroke-width="4" stroke-linejoin="round">
+            <ellipse class="plate" cx="260" cy="382" rx="210" ry="26" fill="#fff"/>
+            <path d="M80 280 v84 q180 40 360 0 v-84z" fill="#ffb8cc"/>
+            <ellipse cx="260" cy="280" rx="180" ry="30" fill="#ffd1de"/>
+            <path d="M125 200 v78 q135 32 270 0 v-78z" fill="#fff1c4"/>
+            <ellipse cx="260" cy="200" rx="135" ry="24" fill="#fff8de"/>
+            <path d="M170 128 v70 q90 24 180 0 v-70z" fill="#ff8fb0"/>
+            <ellipse cx="260" cy="128" rx="90" ry="18" fill="#ffb3c9"/>
+          </g>
+          <g stroke="#4a2433" stroke-width="4" fill="none" stroke-linecap="round">
+            <path d="M226 236 q8 -9 16 0"/><path d="M278 236 q8 -9 16 0"/><path d="M250 248 q10 10 20 0"/>
+          </g>
+          <g fill="#ff9aa8" opacity=".7"><ellipse cx="212" cy="250" rx="11" ry="6"/><ellipse cx="308" cy="250" rx="11" ry="6"/></g>
+          <g fill="#7fd6c2"><circle cx="150" cy="322" r="5"/><circle cx="257" cy="337" r="5"/><circle cx="367" cy="320" r="5"/></g>
+          <g id="candles"></g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="btns">
+      <button id="blow">Thổi nến và ước đi!</button>
+      <button class="ghost" id="party">Bắn pháo hoa</button>
+      <button class="ghost" id="music" aria-pressed="false">Bật nhạc</button>
+    </div>
+    <p class="hint" id="hint">Nhắm mắt ước một điều, rồi bấm vào bánh để thổi nến nhé.</p>
+  </div>
+</header>
+
+<section class="band reveal">
+  <div class="wrap">
+    <h2>Kỷ niệm của chúng mình</h2>
+    <p class="sub edit-only">Bấm vào khung hoặc kéo ảnh thả vào để tải lên. Bấm vào dòng chú thích để sửa chữ. Muốn thêm ảnh thì bấm "Thêm khung ảnh" hoặc "Tải nhiều ảnh".</p>
+    <div class="gallery" id="gallery">
+      $khung_anh
+      <button type="button" class="addframe edit-only" id="addFrame">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M24 10v28M10 24h28"/></g></svg>
+        Thêm khung ảnh
+      </button>
+    </div>
+    <template id="slotTpl">$khung_mau</template>
+    <p class="err" id="err" role="status"></p>
+  </div>
+</section>
+
+<section class="band letterband reveal">
+  <div class="wrap">
+    <div class="letter locked" id="letter">
+      <h2>Gửi $ten_goi</h2>
+      <p class="lockmsg">Thổi nến trước rồi mới được đọc thư nha!</p>
+      <div class="letter-body">
+        <p class="hand">$loi_mo_dau</p>
+        $thu
+        <p class="hand">$loi_ket</p>
+        <div class="letter-photos" id="letterPhotos" aria-label="Ảnh trong thư"></div>
+        <p class="sign">— $nguoi_gui</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band reveal">
+  <div class="wrap">
+    <h2>Tuổi mới, tớ chúc cậu…</h2>
+    <div class="wishes">
+      $loi_chuc
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <p>Mãi là bạn thân nha, $ten_goi!</p>
+</footer>
+
+<div class="lightbox" id="qrBox" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <button type="button" class="ghost" data-close>Đóng</button>
+  <div class="qrcard">
+    <h2 id="qrTitle">Mở trên điện thoại / iPad</h2>
+    <p>Điện thoại hoặc iPad cần dùng <b>chung wifi</b> với máy tính này. Mở Camera, quét mã là vào được.</p>
+    <div class="qrs">
+      <div><div class="qr" id="qrEdit"></div><h3>Để tải ảnh lên</h3><p class="url" id="urlEdit"></p><button type="button" class="ghost copy" data-for="urlEdit">Sao chép link</button></div>
+      <div><div class="qr" id="qrView"></div><h3>Gửi $ten_goi xem</h3><p class="url" id="urlView"></p><button type="button" class="ghost copy" data-for="urlView">Sao chép link</button></div>
+    </div>
+    <p class="note">Link "tải ảnh" có mã chỉnh sửa riêng, đừng gửi cho người khác. Mã đổi mỗi lần chạy lại <code>python app.py</code>.</p>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh">
+  <button type="button" class="ghost" id="lbClose">Đóng</button>
+  <div><img id="lbImg" alt=""><p id="lbCap"></p></div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
