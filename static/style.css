@@ -39,7 +39,7 @@ button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 .letter{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:clamp(28px,5vw,56px);max-width:720px;margin:0 auto;box-shadow:10px 10px 0 var(--pink),0 18px 40px rgba(74,36,51,.18);position:relative;transform:rotate(-.6deg)}
 .letter::before{content:"";position:absolute;inset:10px;border:2px dashed light-dark(#f3b3c6,#7a4a5c);border-radius:16px;pointer-events:none}
 .letter h2{font-family:"Patrick Hand",cursive;font-weight:400;font-size:clamp(36px,6vw,52px);color:var(--pinkd);text-align:center;margin:0 0 6px}
-.letter h2::after{content:"♥ ♥ ♥" / "";display:block;font-size:16px;letter-spacing:6px;color:var(--pink);margin-top:6px}
+.letter h2::after{content:"♥ ♥ ♥";display:block;font-size:16px;letter-spacing:6px;color:var(--pink);margin-top:6px}
 .letter p{max-width:62ch;margin:0 auto 18px;font-size:clamp(17px,2.2vw,19px);line-height:1.8}
 .letter-body>p:not(.hand):not(.sign){text-align:justify;text-wrap:pretty}
 .letter .hand{font-family:"Patrick Hand",cursive;font-size:clamp(24px,3.2vw,28px);line-height:1.4;color:var(--ink)}
@@ -129,7 +129,7 @@ a.btn:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 @keyframes fall{to{transform:translateY(calc(100vh + 60px)) rotate(540deg)}}
 
 h1 .word{display:inline-block;white-space:nowrap}
-h1 .ch{display:inline-block;animation:bob 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * 80ms)}
+h1 .ch{display:inline-block;padding:.3em .06em;margin:-.3em -.06em;animation:bob 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * 80ms)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 h1 .line1{background:linear-gradient(90deg,var(--pinkd),#ff9f43,var(--mint),var(--pinkd));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:300% 0}}
