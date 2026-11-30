@@ -6,7 +6,9 @@ const params = new URLSearchParams(location.search);
 
 // ---------- Ngày hôm nay ----------
 const d = new Date();
-$('today').textContent = 'Ngày ' + d.getDate() + ' tháng ' + (d.getMonth() + 1) + ' năm ' + d.getFullYear();
+const [bDay, bMonth] = ($('today').dataset.date || '').split('/').map(Number);
+const day = bDay || d.getDate(), month = bMonth || d.getMonth() + 1;
+$('today').textContent = 'Ngày ' + day + ' tháng ' + month + ' năm ' + d.getFullYear();
 
 // ---------- Chữ tên nhảy múa ----------
 const nameEl = $('bigName');

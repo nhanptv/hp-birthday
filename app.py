@@ -120,6 +120,7 @@ def render(cfg: dict) -> str:
         khung_anh=slots,
         khung_mau=render_slot("__ID__", ""),
         so_nen=candles,
+        ngay_sinh=e(cfg.get("ngay_sinh", "")),
         icon_camera=CAMERA_ICON,
     )
 

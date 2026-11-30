@@ -109,6 +109,7 @@ Open `config.json` and edit:
 
 - `ten_ban`: the birthday person's name
 - `nguoi_gui`: the name signed at the end of the letter
+- `ngay_sinh`: the birthday shown under the title, as `day/month` (e.g. `30/11`); leave empty to show today's date
 - `so_nen`: the number of candles on the cake (1–9)
 - `loi_mo_dau`, `thu`, `loi_ket`: the contents of the letter
 - `loi_chuc`: the greeting cards
